@@ -8,16 +8,6 @@
 <meta charset="UTF-8">
 <title>게시글 상세</title>
 
-<script>
-	function toggleEdit(id) {
-		var el = document.getElementById("editForm-" + id);
-		if (el.style.display === "none") {
-			el.style.display = "block";
-		} else {
-			el.style.display = "none";
-		}
-	}
-</script>
 
 </head>
 <body>
@@ -126,8 +116,7 @@
 
 					<textarea name="content" rows="4" cols="60" required>
 ${reply.content}</textarea>
-					<br>
-					<br>
+					<br> <br>
 					<button type="submit">수정 완료</button>
 				</form>
 			</div>
@@ -137,4 +126,14 @@ ${reply.content}</textarea>
 	</c:forEach>
 
 </body>
+<script>
+	function toggleEdit(id) {
+		var el = document.getElementById("editForm-" + id);
+		if (el.style.display === "none") {
+			el.style.display = "block";
+		} else {
+			el.style.display = "none";
+		}
+	}
+</script>
 </html>

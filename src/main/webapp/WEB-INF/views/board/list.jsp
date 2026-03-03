@@ -9,7 +9,7 @@
 <title>게시글 목록</title>
 </head>
 <body>
-
+	<jsp:include page="/WEB-INF/views/common/menu.jsp" />
 	<h2>게시글 목록</h2>
 
 	<!-- 플래시 메시지 -->

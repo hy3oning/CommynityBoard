@@ -5,16 +5,13 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Home</title>
 </head>
 <body>
-	<nav class="menu">
-		<ul>
-			<li><a href="<c:url value='/' />">Home</a></li>
-			<li><a href="<c:url value='/board/list' />">게시판</a></li>
-			<li><a href="<c:url value='/board/register' />">글쓰기</a></li>
-		</ul>
-	</nav>
+
+	<jsp:include page="/WEB-INF/views/common/menu.jsp" />
+
 	<h2>어서오십시오</h2>
+
 </body>
 </html>

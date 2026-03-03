@@ -1,0 +1,228 @@
+/* src/main/resources/static/css/common.css */
+
+/* ========== Base ========== */
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	--bg: #f6f7fb;
+	--card: #ffffff;
+	--text: #111827;
+	--muted: #6b7280;
+	--border: #e5e7eb;
+	--primary: #2563eb;
+	--primary-weak: #e8efff;
+	--danger: #dc2626;
+	--danger-weak: #ffecec;
+	--shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+	--radius: 12px;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+		"Noto Sans KR", Arial, sans-serif;
+	color: var(--text);
+	background: var(--bg);
+	line-height: 1.5;
+}
+
+body {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 24px 16px;
+}
+
+/* ========== Titles ========== */
+h2, h3 {
+	margin: 18px 0 12px;
+	letter-spacing: -0.2px;
+}
+
+/* ========== Card-ish sections ========== */
+.container, .card, form, table {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+form {
+	padding: 16px;
+}
+
+/* ========== Menu ========== */
+.menu {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 10px 12px;
+	margin-bottom: 18px;
+}
+
+.menu ul {
+	list-style: none;
+	display: flex;
+	gap: 10px;
+	padding: 0;
+	margin: 0;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.menu a {
+	display: inline-block;
+	padding: 8px 12px;
+	border-radius: 999px;
+	text-decoration: none;
+	color: var(--text);
+	border: 1px solid transparent;
+}
+
+.menu a:hover {
+	background: #f3f4f6;
+	border-color: var(--border);
+}
+
+/* ========== Links & Buttons ========== */
+a {
+	color: var(--primary);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+button, .btn, input[type="submit"] {
+	cursor: pointer;
+	border: 1px solid var(--border);
+	background: #111827;
+	color: #fff;
+	padding: 10px 14px;
+	border-radius: 10px;
+	font-weight: 600;
+}
+
+button:hover, .btn:hover, input[type="submit"]:hover {
+	filter: brightness(0.95);
+}
+
+button:disabled, input[type="submit"]:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* 링크를 버튼처럼 보이게 */
+a.btn {
+	display: inline-block;
+	text-decoration: none;
+}
+
+/* 위험(삭제) 버튼용: class="danger" */
+button.danger, input[type="submit"].danger {
+	background: var(--danger);
+	border-color: #b91c1c;
+}
+
+button.danger:hover, input[type="submit"].danger:hover {
+	filter: brightness(0.97);
+}
+
+/* ========== Forms ========== */
+label {
+	font-weight: 700;
+}
+
+input[type="text"], input[type="number"], textarea {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	outline: none;
+	background: #fff;
+	font-size: 14px;
+}
+
+textarea {
+	resize: vertical;
+}
+
+input:focus, textarea:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 4px var(--primary-weak);
+}
+
+.form-actions {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-top: 12px;
+}
+
+/* ========== Tables ========== */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	overflow: hidden;
+}
+
+thead th {
+	background: #f3f4f6;
+	text-align: left;
+	padding: 12px;
+	font-size: 14px;
+	border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+	padding: 12px;
+	border-bottom: 1px solid var(--border);
+	vertical-align: top;
+}
+
+tbody tr:hover {
+	background: #fafafa;
+}
+
+/* ========== Messages / Alerts ========== */
+.notice {
+	padding: 12px 14px;
+	border-radius: 12px;
+	border: 1px solid var(--border);
+	background: #f9fafb;
+	color: var(--muted);
+}
+
+/* ========== Reply area (read.jsp에 맞춤) ========== */
+.reply {
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: #fff;
+	margin: 10px 0;
+}
+
+.reply-meta {
+	color: var(--muted);
+	font-size: 13px;
+	margin-bottom: 6px;
+}
+
+.reply-actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-top: 10px;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--border);
+	margin: 16px 0;
+}
