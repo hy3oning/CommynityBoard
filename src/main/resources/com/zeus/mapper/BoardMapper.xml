@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeus.mapper.BoardMapper">
+
+	<select id="list" resultType="com.zeus.domain.Board">
+		SELECT
+		BOARD_NO AS boardNo,
+		TITLE AS title,
+		CONTENT AS content,
+		WRITER AS writer,
+		REG_DATE AS regDate,
+		UPD_DATE AS updDate
+		FROM BOARD
+		ORDER BY BOARD_NO DESC
+	</select>
+
+	<select id="read" parameterType="int"
+		resultType="com.zeus.domain.Board">
+		SELECT
+		BOARD_NO AS boardNo,
+		TITLE AS title,
+		CONTENT AS content,
+		WRITER AS writer,
+		REG_DATE AS regDate,
+		UPD_DATE AS updDate
+		FROM BOARD
+		WHERE BOARD_NO = #{boardNo}
+	</select>
+
+	<insert id="create" parameterType="com.zeus.domain.Board">
+		<selectKey keyProperty="boardNo" resultType="int"
+			order="BEFORE">
+			SELECT BOARD_SEQ.NEXTVAL FROM DUAL
+		</selectKey>
+
+		INSERT INTO BOARD (BOARD_NO, TITLE, CONTENT, WRITER)
+		VALUES (#{boardNo}, #{title}, #{content}, #{writer})
+	</insert>
+
+	<update id="update" parameterType="com.zeus.domain.Board">
+		UPDATE BOARD
+		SET TITLE = #{title},
+		CONTENT = #{content},
+		UPD_DATE = SYSDATE
+		WHERE BOARD_NO = #{boardNo}
+	</update>
+
+	<delete id="delete" parameterType="int">
+		DELETE FROM BOARD
+		WHERE BOARD_NO = #{boardNo}
+	</delete>
+
+</mapper>
